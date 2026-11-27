@@ -1,0 +1,1 @@
+-- Sem dados fictícios: somente catálogo de planos (dados de referência). Ver migrations.

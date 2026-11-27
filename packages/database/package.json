@@ -3,17 +3,33 @@
   "version": "0.1.0",
   "private": true,
   "type": "module",
-  "exports": { ".": "./src/index.ts", "./server": "./src/server.ts", "./browser": "./src/browser.ts", "./admin": "./src/admin.ts" },
+  "exports": {
+    ".": "./src/index.ts",
+    "./server": "./src/server.ts",
+    "./browser": "./src/browser.ts",
+    "./admin": "./src/admin.ts"
+  },
   "scripts": {
     "typecheck": "tsc --noEmit",
     "lint": "eslint .",
-    "test": "vitest run --passWithNoTests"
+    "test": "vitest run --passWithNoTests --dir src",
+    "test:db": "vitest run --dir test",
+    "gen:types": "tsx scripts/gen-types.ts"
   },
-  "dependencies": {"@content-os/types": "workspace:*", "@supabase/supabase-js": "catalog:", "@supabase/ssr": "catalog:"},
+  "dependencies": {
+    "@content-os/types": "workspace:*",
+    "@supabase/ssr": "catalog:",
+    "@supabase/supabase-js": "catalog:",
+    "zod": "catalog:"
+  },
   "devDependencies": {
     "@content-os/config": "workspace:*",
+    "@content-os/permissions": "workspace:*",
     "@types/node": "catalog:",
+    "@types/pg": "^8.23.1",
     "eslint": "catalog:",
+    "pg": "^8.23.1",
+    "tsx": "^4.23.15",
     "typescript": "catalog:",
     "vitest": "catalog:"
   }
