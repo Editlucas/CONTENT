@@ -18,7 +18,8 @@
     "db:reset": "supabase db reset",
     "db:test": "supabase test db",
     "db:types": "supabase gen types typescript --local > packages/database/src/generated/database.types.ts",
-    "cloud:setup": "bash scripts/cloud/start.sh"
+    "cloud:setup": "bash scripts/cloud/start.sh",
+    "app": "bash scripts/cloud/dev.sh"
   },
   "devDependencies": {
     "prettier": "catalog:",
