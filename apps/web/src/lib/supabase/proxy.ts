@@ -32,6 +32,15 @@ export async function updateSession(request: NextRequest) {
   const { data } = await supabase.auth.getClaims();
   const signedIn = Boolean(data?.claims?.sub);
 
+  // Código de confirmação devolvido na raiz (fallback do site_url): conclui o fluxo.
+  const code = request.nextUrl.searchParams.get('code');
+  if (path === '/' && code && /^[\w-]{8,128}$/.test(code)) {
+    const url = new URL('/auth/callback', request.url);
+    url.searchParams.set('code', code);
+    url.searchParams.set('next', '/onboarding');
+    return NextResponse.redirect(url);
+  }
+
   if (!signedIn && !isPublic(path) && !path.startsWith('/invite/')) {
     const url = new URL('/login', request.url);
     if (path !== '/') url.searchParams.set('next', path + request.nextUrl.search);
