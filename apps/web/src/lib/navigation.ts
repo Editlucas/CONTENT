@@ -39,11 +39,11 @@ export const NAVIGATION: NavGroup[] = [
   {
     label: 'Criar',
     items: [
-      { key: 'planner', label: 'Content Planner', segment: 'planner', icon: 'planner', permission: 'content.view', status: 'development',
+      { key: 'planner', label: 'Content Planner', segment: 'planner', icon: 'planner', permission: 'content.view', status: 'live',
         description: 'Calendário editorial, ideias e produção de conteúdo por marca.' },
       { key: 'ai', label: 'AI Studio', segment: 'ai-studio', icon: 'ai', permission: 'ai.use', status: 'development',
         description: 'Legendas, roteiros, ideias e campanhas com o contexto de cada marca.' },
-      { key: 'brands', label: 'Brand Center', segment: 'brands', icon: 'brand', permission: 'brands.view', status: 'development',
+      { key: 'brands', label: 'Brand Center', segment: 'brands', icon: 'brand', permission: 'brands.view', status: 'live',
         description: 'Identidade, tom de voz, pilares e ativos de cada marca.' },
       { key: 'media', label: 'Media Library', segment: 'media', icon: 'media', permission: 'media.view', status: 'development',
         description: 'Biblioteca de imagens, vídeos e documentos do workspace.' },
@@ -52,9 +52,9 @@ export const NAVIGATION: NavGroup[] = [
   {
     label: 'Distribuir',
     items: [
-      { key: 'campaigns', label: 'Campaign Manager', segment: 'campaigns', icon: 'campaigns', permission: 'campaigns.view', status: 'development',
+      { key: 'campaigns', label: 'Campaign Manager', segment: 'campaigns', icon: 'campaigns', permission: 'campaigns.view', status: 'live',
         description: 'Campanhas com objetivos, período e conteúdos vinculados.' },
-      { key: 'approvals', label: 'Approval Center', segment: 'approvals', icon: 'approvals', permission: 'content.view', status: 'development',
+      { key: 'approvals', label: 'Approval Center', segment: 'approvals', icon: 'approvals', permission: 'content.view', status: 'live',
         description: 'Revisão e aprovação de conteúdos pela equipe e por clientes.' },
       { key: 'publishing', label: 'Publishing Center', segment: 'publishing', icon: 'publishing', permission: 'publishing.view', status: 'development',
         description: 'Agendamentos e status de cada publicação, por rede social.' },
