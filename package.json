@@ -2,7 +2,9 @@
   "name": "content-os",
   "private": true,
   "packageManager": "pnpm@10.28.0",
-  "engines": { "node": ">=22" },
+  "engines": {
+    "node": ">=22"
+  },
   "scripts": {
     "dev": "turbo run dev",
     "build": "turbo run build",
@@ -15,7 +17,8 @@
     "db:stop": "supabase stop",
     "db:reset": "supabase db reset",
     "db:test": "supabase test db",
-    "db:types": "supabase gen types typescript --local > packages/database/src/generated/database.types.ts"
+    "db:types": "supabase gen types typescript --local > packages/database/src/generated/database.types.ts",
+    "cloud:setup": "bash scripts/cloud/start.sh"
   },
   "devDependencies": {
     "prettier": "catalog:",

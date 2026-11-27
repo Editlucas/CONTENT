@@ -1,0 +1,23 @@
+{
+  // Ambiente de desenvolvimento na nuvem (GitHub Codespaces) — nada é instalado no seu PC.
+  "name": "CONTENT OS",
+  "image": "mcr.microsoft.com/devcontainers/typescript-node:1-22-bookworm",
+  "features": {
+    "ghcr.io/devcontainers/features/docker-in-docker:2": {},
+    "ghcr.io/devcontainers/features/github-cli:1": {}
+  },
+  "hostRequirements": { "cpus": 2, "memory": "8gb" },
+  "postCreateCommand": "corepack enable && corepack prepare pnpm@10.28.0 --activate && pnpm install",
+  "forwardPorts": [3000, 54321, 54323, 54324],
+  "portsAttributes": {
+    "3000": { "label": "App web", "onAutoForward": "openBrowser" },
+    "54321": { "label": "Supabase API" },
+    "54323": { "label": "Supabase Studio (banco)" },
+    "54324": { "label": "Caixa de e-mails de teste" }
+  },
+  "customizations": {
+    "vscode": {
+      "extensions": ["dbaeumer.vscode-eslint", "esbenp.prettier-vscode", "bradlc.vscode-tailwindcss"]
+    }
+  }
+}

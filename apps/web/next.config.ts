@@ -9,6 +9,14 @@ const securityHeaders = [
   { key: 'Strict-Transport-Security', value: 'max-age=63072000; includeSubDomains; preload' },
 ];
 
+/**
+ * Atrás de proxies (ex.: GitHub Codespaces), o Next compara a origem das Server
+ * Actions com X-Forwarded-Host. Liberamos apenas o domínio do próprio Codespace.
+ */
+const codespaceOrigin = process.env.CODESPACE_NAME
+  ? `${process.env.CODESPACE_NAME}-3000.${process.env.GITHUB_CODESPACES_PORT_FORWARDING_DOMAIN ?? 'app.github.dev'}`
+  : undefined;
+
 const nextConfig: NextConfig = {
   reactStrictMode: true,
   poweredByHeader: false,
@@ -24,6 +32,9 @@ const nextConfig: NextConfig = {
     '@content-os/types',
     '@content-os/ui',
   ],
+  ...(codespaceOrigin && {
+    experimental: { serverActions: { allowedOrigins: [codespaceOrigin, 'localhost:3000'] } },
+  }),
   async headers() {
     return [{ source: '/:path*', headers: securityHeaders }];
   },
