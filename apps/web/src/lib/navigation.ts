@@ -41,7 +41,7 @@ export const NAVIGATION: NavGroup[] = [
     items: [
       { key: 'planner', label: 'Content Planner', segment: 'planner', icon: 'planner', permission: 'content.view', status: 'live',
         description: 'Calendário editorial, ideias e produção de conteúdo por marca.' },
-      { key: 'ai', label: 'AI Studio', segment: 'ai-studio', icon: 'ai', permission: 'ai.use', status: 'development',
+      { key: 'ai', label: 'AI Studio', segment: 'ai-studio', icon: 'ai', permission: 'ai.use', status: 'live',
         description: 'Legendas, roteiros, ideias e campanhas com o contexto de cada marca.' },
       { key: 'brands', label: 'Brand Center', segment: 'brands', icon: 'brand', permission: 'brands.view', status: 'live',
         description: 'Identidade, tom de voz, pilares e ativos de cada marca.' },

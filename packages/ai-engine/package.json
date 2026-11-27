@@ -3,13 +3,19 @@
   "version": "0.1.0",
   "private": true,
   "type": "module",
-  "exports": { ".": "./src/index.ts" },
+  "exports": {
+    ".": "./src/index.ts"
+  },
   "scripts": {
     "typecheck": "tsc --noEmit",
     "lint": "eslint .",
     "test": "vitest run --passWithNoTests"
   },
-  "dependencies": {"@content-os/types": "workspace:*", "zod": "catalog:"},
+  "dependencies": {
+    "@anthropic-ai/sdk": "^1.14.0",
+    "@content-os/types": "workspace:*",
+    "zod": "catalog:"
+  },
   "devDependencies": {
     "@content-os/config": "workspace:*",
     "@types/node": "catalog:",

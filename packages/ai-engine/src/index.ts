@@ -1,1 +1,10 @@
-export {};
+export * from './types';
+export * from './errors';
+export * from './tasks';
+export { buildSystemPrompt, buildUserPrompt, brandBlock } from './prompt';
+export { extractJson, portableSchema } from './json';
+export { runTask, type TaskResult } from './engine';
+export { resolveProvider, providerStatuses, type AIEnv, type ProviderStatus } from './registry';
+export { GeminiProvider, GEMINI_DEFAULT_MODEL } from './providers/gemini';
+export { OpenAICompatibleProvider } from './providers/openai-compatible';
+export { AnthropicProvider, ANTHROPIC_DEFAULT_MODEL } from './providers/anthropic';
