@@ -69,3 +69,33 @@ describe('Campaign Manager', () => {
     ).rejects.toThrow(/check constraint/);
   });
 });
+
+describe('limites do plano', () => {
+  it('Free permite 1 marca ativa; arquivar libera espaço', async () => {
+    const u = await db.createUser('free-owner');
+    const [w] = await db.as<{ id: string }>(u, `select id from public.create_workspace('Free', $1)`, [`free-${crypto.randomUUID().slice(0, 6)}`]);
+    const [b1] = await db.as<{ id: string }>(u, `insert into public.brands (workspace_id, name, slug) values ($1, 'Uma', 'uma') returning id`, [w!.id]);
+    await expect(
+      db.as(u, `insert into public.brands (workspace_id, name, slug) values ($1, 'Duas', 'duas')`, [w!.id]),
+    ).rejects.toThrow(/até 1 marcas/);
+    await db.as(u, `update public.brands set archived_at = now() where id = $1`, [b1!.id]);
+    await db.as(u, `insert into public.brands (workspace_id, name, slug) values ($1, 'Duas', 'duas')`, [w!.id]);
+    await expect(db.as(u, `update public.brands set archived_at = null where id = $1`, [b1!.id])).rejects.toThrow(/até 1 marcas/);
+  });
+
+  it('armazenamento acima do plano é recusado', async () => {
+    const u = await db.createUser('storage-owner');
+    const [w] = await db.as<{ id: string }>(u, `select id from public.create_workspace('Storage', $1)`, [`sto-${crypto.randomUUID().slice(0, 6)}`]);
+    const huge = 2 * 1024 * 1024 * 1024; // 2 GB > 1 GB do Free
+    await expect(
+      db.as(u, `insert into public.media_assets (workspace_id, storage_path, kind, mime_type, size_bytes, uploaded_by)
+                values ($1::uuid, $1::text || '/x.mp4', 'video', 'video/mp4', $2, $3)`, [w!.id, huge, u.id]),
+    ).rejects.toThrow(/Armazenamento/);
+  });
+
+  it('consumo só é visível para owner/admin', async () => {
+    const [usage] = await db.as<{ brands: string; members: string }>(owner, `select * from public.workspace_usage($1)`, [ws]);
+    expect(Number(usage?.members)).toBe(3);
+    await expect(db.as(creator, `select * from public.workspace_usage($1)`, [ws])).rejects.toThrow(/Sem permissão/);
+  });
+});

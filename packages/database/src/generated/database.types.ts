@@ -1033,6 +1033,7 @@ export type Database = {
       request_approval: { Args: { p_content_id: string; p_note?: string }; Returns: Database['public']['Tables']['approvals']['Row'] };
       schedule_publication: { Args: { p_content_id: string; p_social_account_id: string; p_scheduled_at: string; p_caption?: string }; Returns: Database['public']['Tables']['publications']['Row'] };
       update_member_role: { Args: { p_member_id: string; p_role: Database['public']['Enums']['workspace_role'] }; Returns: Database['public']['Tables']['workspace_members']['Row'] };
+      workspace_usage: { Args: { p_workspace_id: string }; Returns: { members: number; pending_invitations: number; brands: number; social_accounts: number; storage_bytes: number; ai_generations_month: number }[] };
     };
     Enums: {
       ai_task: 'caption' | 'script' | 'ideas' | 'campaign' | 'planning' | 'analysis' | 'brand_context';
