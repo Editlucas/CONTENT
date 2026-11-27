@@ -34,18 +34,18 @@ export const lightPalette = {
   accent: '#5E8C00',
 } as const;
 
-export const radius = { sm: 6, md: 10, lg: 14, xl: 20, full: 9999 } as const;
+export const radius = { sm: 8, md: 12, lg: 18, xl: 24, '2xl': 32, full: 9999 } as const;
 
 export const spacing = { 0: 0, 1: 4, 2: 8, 3: 12, 4: 16, 5: 20, 6: 24, 8: 32, 10: 40, 12: 48, 16: 64 } as const;
 
 export const typography = {
-  family: { sans: 'Geist', mono: 'Geist Mono' },
+  family: { sans: 'Geist', display: 'Montserrat', mono: 'Geist Mono' },
   size: { xs: 12, sm: 14, base: 15, lg: 17, xl: 20, '2xl': 24, '3xl': 30, '4xl': 38 },
   weight: { regular: '400', medium: '500', semibold: '600', bold: '700' },
 } as const;
 
 export const motion = {
-  duration: { fast: 120, base: 200, slow: 320 },
+  duration: { fast: 150, base: 300, slow: 450 },
   easing: 'cubic-bezier(0.22, 1, 0.36, 1)',
 } as const;
 

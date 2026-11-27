@@ -28,6 +28,11 @@
   --warning: #f5b82b;
   --info: #5aa9f5;
   --ring: rgb(184 245 43 / 0.55);
+  /* Cor ambiente: assume a cor primária da marca ativa (definida em runtime). */
+  --ambient: #b8f52b;
+  --glass: rgb(32 35 42 / 0.62);
+  --glass-border: rgb(255 255 255 / 0.07);
+  --shadow-float: 0 24px 60px -20px rgb(0 0 0 / 0.65), 0 2px 6px rgb(0 0 0 / 0.25);
   color-scheme: dark;
 }
 
@@ -47,6 +52,9 @@
   --accent-muted: rgb(94 140 0 / 0.12);
   --accent-foreground: #101114;
   --ring: rgb(94 140 0 / 0.45);
+  --glass: rgb(255 255 255 / 0.7);
+  --glass-border: rgb(16 17 20 / 0.06);
+  --shadow-float: 0 24px 60px -24px rgb(16 17 20 / 0.18), 0 2px 6px rgb(16 17 20 / 0.06);
   color-scheme: light;
 }
 
@@ -69,20 +77,27 @@
   --color-warning: var(--warning);
   --color-info: var(--info);
   --color-ring: var(--ring);
+  --color-ambient: var(--ambient);
+  --color-glass: var(--glass);
+  --color-glass-border: var(--glass-border);
+  --shadow-float: var(--shadow-float);
 
   --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
   --font-mono: var(--font-geist-mono), ui-monospace, monospace;
+  --font-display: 'Montserrat Variable', var(--font-geist-sans), ui-sans-serif, sans-serif;
 
-  --radius-sm: 6px;
-  --radius-md: 10px;
-  --radius-lg: 14px;
-  --radius-xl: 20px;
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 18px;
+  --radius-xl: 24px;
+  --radius-2xl: 32px;
 
   --ease-premium: cubic-bezier(0.22, 1, 0.36, 1);
 
   --animate-fade-in: fade-in 320ms var(--ease-premium) both;
   --animate-rise: rise 420ms var(--ease-premium) both;
   --animate-shimmer: shimmer 1.6s linear infinite;
+  --animate-float: float 6s ease-in-out infinite;
 
   @keyframes fade-in {
     from { opacity: 0; }
@@ -91,6 +106,10 @@
   @keyframes rise {
     from { opacity: 0; transform: translateY(6px); }
     to { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-6px); }
   }
   @keyframes shimmer {
     from { background-position: -200% 0; }
@@ -129,6 +148,31 @@
       transition-duration: 0.01ms !important;
     }
   }
+}
+
+/* Títulos: sans geométrica, peso médio, tracking levemente fechado. */
+@layer base {
+  h1, h2, h3, .font-display {
+    font-family: var(--font-display);
+    letter-spacing: -0.015em;
+  }
+}
+
+/* Superfície de vidro (nav em pílula, barras flutuantes). */
+@utility glass {
+  background: var(--glass);
+  border: 1px solid var(--glass-border);
+  backdrop-filter: blur(18px) saturate(140%);
+  -webkit-backdrop-filter: blur(18px) saturate(140%);
+}
+
+/* Brilho radial na cor ambiente (cor da marca ativa). */
+@utility ambient-glow {
+  background:
+    radial-gradient(60% 50% at 70% 0%, color-mix(in oklab, var(--ambient) 16%, transparent), transparent 70%),
+    radial-gradient(40% 40% at 0% 100%, color-mix(in oklab, var(--ambient) 7%, transparent), transparent 70%),
+    var(--background);
+  transition: background 600ms var(--ease-premium);
 }
 
 @utility scrollbar-thin {

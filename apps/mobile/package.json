@@ -13,10 +13,12 @@
     "test": "vitest run --passWithNoTests"
   },
   "dependencies": {
+    "@content-os/config": "workspace:*",
     "@content-os/permissions": "workspace:*",
     "@content-os/schemas": "workspace:*",
     "@content-os/types": "workspace:*",
     "@expo-google-fonts/geist": "^0.4.1",
+    "@expo-google-fonts/montserrat": "^0.4.2",
     "@supabase/supabase-js": "catalog:",
     "expo": "~58.1.0",
     "expo-constants": "~58.0.16",
@@ -31,15 +33,14 @@
     "react-native": "0.88.1",
     "react-native-safe-area-context": "~5.11.1",
     "react-native-screens": "~4.30.1",
-    "zod": "catalog:",
-    "@content-os/config": "workspace:*"
+    "zod": "catalog:"
   },
   "devDependencies": {
+    "@content-os/config": "workspace:*",
     "@types/react": "catalog:",
     "eslint": "catalog:",
+    "globals": "catalog:",
     "typescript": "catalog:",
-    "vitest": "catalog:",
-    "@content-os/config": "workspace:*",
-    "globals": "catalog:"
+    "vitest": "catalog:"
   }
 }

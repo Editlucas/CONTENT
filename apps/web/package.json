@@ -20,6 +20,7 @@
     "@content-os/social-integrations": "workspace:*",
     "@content-os/types": "workspace:*",
     "@content-os/ui": "workspace:*",
+    "@fontsource-variable/montserrat": "^5.3.0",
     "@supabase/ssr": "catalog:",
     "@supabase/supabase-js": "catalog:",
     "geist": "^1.9.2",
