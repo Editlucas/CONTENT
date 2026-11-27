@@ -60,12 +60,16 @@ echo "✓ $ENV_FILE criado"
 if [[ -n "${CODESPACE_NAME:-}" ]]; then
   # O navegador e o servidor Next acessam a API pelo endereço público do Codespace.
   # A API exige a chave publishable e aplica RLS; a chave secreta nunca sai do servidor.
-  if gh codespace ports visibility 54321:public -c "$CODESPACE_NAME" >/dev/null 2>&1; then
-    echo "✓ Porta 54321 (Supabase API) liberada"
-  else
-    echo "! Não consegui liberar a porta 54321 automaticamente."
-    echo "  Abra a aba PORTAS, clique com o botão direito em 54321 → Visibilidade da porta → Pública."
-  fi
+  # Porta 3000 (app) também pública para evitar o erro 401 do Codespaces ao abrir
+  # o link fora do painel. O app exige login; 54324 (e-mails) permanece privada.
+  for port in 54321 3000; do
+    if gh codespace ports visibility "$port:public" -c "$CODESPACE_NAME" >/dev/null 2>&1; then
+      echo "✓ Porta $port liberada"
+    else
+      echo "! Não consegui liberar a porta $port automaticamente."
+      echo "  Aba PORTAS → botão direito em $port → Visibilidade da porta → Pública."
+    fi
+  done
 fi
 
 cat <<INFO
@@ -74,7 +78,7 @@ cat <<INFO
  Pronto! Agora rode:  pnpm --filter @content-os/web dev
 
  App web .............. $APP_URL
- E-mails de teste ..... ${APP_URL/-3000./-54324.}
+ E-mails de teste ..... abra pela aba PORTAS (54324) no ícone do globo
  Banco (Studio) ....... ${APP_URL/-3000./-54323.}
 =====================================================================
 INFO
