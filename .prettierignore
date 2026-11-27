@@ -1,0 +1,7 @@
+pnpm-lock.yaml
+.next
+.expo
+dist
+coverage
+*.sql
+packages/database/src/generated

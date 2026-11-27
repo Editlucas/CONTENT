@@ -1,0 +1,137 @@
+/*
+ * CONTENT OS — Design system (Tailwind CSS 4).
+ * Os valores espelham packages/config/src/tokens.ts. Dark mode é o padrão;
+ * o tema claro é aplicado com a classe `.light` no <html>.
+ */
+@import 'tailwindcss';
+
+@source "./";
+
+@custom-variant light (&:where(.light, .light *));
+
+:root {
+  --background: #101114;
+  --background-deep: #0b0c0e;
+  --surface: #20232a;
+  --surface-raised: #272b33;
+  --surface-sunken: #17191e;
+  --border: #2e323b;
+  --border-strong: #3a3f4a;
+  --foreground: #ffffff;
+  --muted-foreground: #9aa0ac;
+  --subtle-foreground: #6b7280;
+  --accent: #b8f52b;
+  --accent-hover: #c8fa55;
+  --accent-muted: rgb(184 245 43 / 0.12);
+  --accent-foreground: #101114;
+  --danger: #f2555a;
+  --warning: #f5b82b;
+  --info: #5aa9f5;
+  --ring: rgb(184 245 43 / 0.55);
+  color-scheme: dark;
+}
+
+.light {
+  --background: #f7f7f5;
+  --background-deep: #efefec;
+  --surface: #ffffff;
+  --surface-raised: #ffffff;
+  --surface-sunken: #efefec;
+  --border: #e3e3df;
+  --border-strong: #d2d2cc;
+  --foreground: #101114;
+  --muted-foreground: #5b606b;
+  --subtle-foreground: #80858f;
+  --accent: #b8f52b;
+  --accent-hover: #a8e61b;
+  --accent-muted: rgb(94 140 0 / 0.12);
+  --accent-foreground: #101114;
+  --ring: rgb(94 140 0 / 0.45);
+  color-scheme: light;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-background-deep: var(--background-deep);
+  --color-surface: var(--surface);
+  --color-surface-raised: var(--surface-raised);
+  --color-surface-sunken: var(--surface-sunken);
+  --color-border: var(--border);
+  --color-border-strong: var(--border-strong);
+  --color-foreground: var(--foreground);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-subtle-foreground: var(--subtle-foreground);
+  --color-accent: var(--accent);
+  --color-accent-hover: var(--accent-hover);
+  --color-accent-muted: var(--accent-muted);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-danger: var(--danger);
+  --color-warning: var(--warning);
+  --color-info: var(--info);
+  --color-ring: var(--ring);
+
+  --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, monospace;
+
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 14px;
+  --radius-xl: 20px;
+
+  --ease-premium: cubic-bezier(0.22, 1, 0.36, 1);
+
+  --animate-fade-in: fade-in 320ms var(--ease-premium) both;
+  --animate-rise: rise 420ms var(--ease-premium) both;
+  --animate-shimmer: shimmer 1.6s linear infinite;
+
+  @keyframes fade-in {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+  @keyframes rise {
+    from { opacity: 0; transform: translateY(6px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes shimmer {
+    from { background-position: -200% 0; }
+    to { background-position: 200% 0; }
+  }
+}
+
+@layer base {
+  * {
+    border-color: var(--border);
+  }
+  html {
+    background: var(--background);
+  }
+  body {
+    background: var(--background);
+    color: var(--foreground);
+    font-family: var(--font-sans);
+    font-feature-settings: 'ss01', 'cv11';
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+  ::selection {
+    background: var(--accent);
+    color: var(--accent-foreground);
+  }
+  :focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: 2px;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+@utility scrollbar-thin {
+  scrollbar-width: thin;
+  scrollbar-color: var(--border-strong) transparent;
+}

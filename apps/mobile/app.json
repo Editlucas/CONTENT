@@ -1,0 +1,26 @@
+{
+  "expo": {
+    "name": "CONTENT OS",
+    "slug": "content-os",
+    "version": "0.1.0",
+    "orientation": "portrait",
+    "scheme": "contentos",
+    "userInterfaceStyle": "dark",
+    "backgroundColor": "#101114",
+    "ios": {
+      "bundleIdentifier": "app.contentos.mobile",
+      "supportsTablet": true
+    },
+    "android": {
+      "package": "app.contentos.mobile",
+      "edgeToEdgeEnabled": true
+    },
+    "plugins": [
+      "expo-router",
+      "expo-secure-store",
+      "expo-font",
+      ["expo-splash-screen", { "backgroundColor": "#101114" }]
+    ],
+    "experiments": { "typedRoutes": true }
+  }
+}
