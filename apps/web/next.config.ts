@@ -35,6 +35,15 @@ const nextConfig: NextConfig = {
   ...(codespaceOrigin && {
     experimental: { serverActions: { allowedOrigins: [codespaceOrigin, 'localhost:3000'] } },
   }),
+  /**
+   * Proxy reverso opcional para o Supabase (usado no Codespaces): o navegador
+   * acessa /supabase/* na mesma origem do app e o Next repassa para a rede
+   * interna. Assim nenhuma porta do Supabase precisa ser pública.
+   */
+  async rewrites() {
+    const internal = process.env.SUPABASE_INTERNAL_URL;
+    return internal ? [{ source: '/supabase/:path*', destination: `${internal.replace(/\/$/, '')}/:path*` }] : [];
+  },
   async headers() {
     return [{ source: '/:path*', headers: securityHeaders }];
   },

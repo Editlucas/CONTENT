@@ -1,12 +1,12 @@
 import 'server-only';
 import { cookies } from 'next/headers';
 import { createServerClient } from '@content-os/database/server';
-import { getPublicEnv } from '../env';
+import { getServerSupabaseEnv } from '../env';
 
 /** Cliente Supabase por requisição, com a sessão do usuário (RLS aplicado). */
 export async function createClient() {
   const cookieStore = await cookies();
-  return createServerClient(getPublicEnv(), {
+  return createServerClient(getServerSupabaseEnv(), {
     getAll: () => cookieStore.getAll(),
     setAll: (toSet) => {
       try {

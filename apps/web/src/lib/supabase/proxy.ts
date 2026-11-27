@@ -1,6 +1,6 @@
 import { NextResponse, type NextRequest } from 'next/server';
 import { createServerClient } from '@content-os/database/server';
-import { getPublicEnv, isSupabaseConfigured } from '../env';
+import { getServerSupabaseEnv, isSupabaseConfigured } from '../env';
 
 const PUBLIC_PATHS = ['/login', '/signup', '/forgot-password', '/auth', '/setup'];
 const isPublic = (path: string) => PUBLIC_PATHS.some((p) => path === p || path.startsWith(`${p}/`));
@@ -19,7 +19,7 @@ export async function updateSession(request: NextRequest) {
   }
 
   let response = NextResponse.next({ request });
-  const supabase = createServerClient(getPublicEnv(), {
+  const supabase = createServerClient(getServerSupabaseEnv(), {
     getAll: () => request.cookies.getAll(),
     setAll: (toSet) => {
       for (const { name, value } of toSet) request.cookies.set(name, value);

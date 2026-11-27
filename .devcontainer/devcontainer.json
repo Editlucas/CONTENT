@@ -7,11 +7,15 @@
     "ghcr.io/devcontainers/features/github-cli:1": {}
   },
   "hostRequirements": { "cpus": 2, "memory": "8gb" },
-  "postCreateCommand": "sudo corepack enable && COREPACK_ENABLE_DOWNLOAD_PROMPT=0 pnpm install",
-  "forwardPorts": [3000, 54321, 54323, 54324],
+  "containerEnv": { "COREPACK_ENABLE_DOWNLOAD_PROMPT": "0" },
+  // Ao criar: instala dependências. Ao abrir o editor: sobe o Supabase e o app
+  // automaticamente em um terminal (nada precisa ser digitado).
+  "postCreateCommand": "sudo corepack enable && pnpm install",
+  "postAttachCommand": "bash scripts/cloud/start.sh && pnpm --filter @content-os/web dev",
+  "forwardPorts": [3000, 54323, 54324],
   "portsAttributes": {
     "3000": { "label": "App web", "onAutoForward": "openBrowser" },
-    "54321": { "label": "Supabase API" },
+    "54321": { "label": "Supabase API (interna)", "onAutoForward": "ignore" },
     "54323": { "label": "Supabase Studio (banco)" },
     "54324": { "label": "Caixa de e-mails de teste" }
   },

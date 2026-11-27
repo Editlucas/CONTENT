@@ -11,6 +11,17 @@ export function getPublicEnv() {
   });
 }
 
+/**
+ * Endereço do Supabase usado PELO SERVIDOR. Quando SUPABASE_INTERNAL_URL está
+ * definido (ex.: Codespaces), o servidor fala com o Supabase pela rede interna,
+ * enquanto o navegador usa NEXT_PUBLIC_SUPABASE_URL (proxy em /supabase).
+ */
+export function getServerSupabaseEnv() {
+  const env = getPublicEnv();
+  const internal = process.env.SUPABASE_INTERNAL_URL;
+  return internal ? publicSupabaseEnv.parse({ ...env, url: internal }) : env;
+}
+
 export function getSiteUrl(): string {
   return (process.env.NEXT_PUBLIC_SITE_URL ?? 'http://localhost:3000').replace(/\/$/, '');
 }
