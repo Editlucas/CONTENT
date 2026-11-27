@@ -21,6 +21,18 @@ else
   API_URL="http://127.0.0.1:54321"
 fi
 
+if [[ ! -d node_modules ]] || [[ ! -e node_modules/.bin/supabase ]]; then
+  echo "→ Instalando dependências (pnpm install)..."
+  pnpm install
+fi
+
+if ! docker info >/dev/null 2>&1; then
+  echo "✗ O Docker não está disponível."
+  echo "  No Codespaces: aguarde 1 minuto após abrir e tente de novo."
+  echo "  Na sua máquina: abra o Docker Desktop e espere ficar 'running'."
+  exit 1
+fi
+
 echo "→ Iniciando o Supabase local (a primeira vez leva alguns minutos)..."
 pnpm exec supabase start -x vector,logflare,edge-runtime
 

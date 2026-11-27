@@ -7,7 +7,7 @@
     "ghcr.io/devcontainers/features/github-cli:1": {}
   },
   "hostRequirements": { "cpus": 2, "memory": "8gb" },
-  "postCreateCommand": "corepack enable && corepack prepare pnpm@10.28.0 --activate && pnpm install",
+  "postCreateCommand": "sudo corepack enable && COREPACK_ENABLE_DOWNLOAD_PROMPT=0 pnpm install",
   "forwardPorts": [3000, 54321, 54323, 54324],
   "portsAttributes": {
     "3000": { "label": "App web", "onAutoForward": "openBrowser" },
